@@ -77,7 +77,7 @@ def run_command(command):
     Brittle convenience for running commands that attempts to provide slightly more nuanced exceptions by detecting
     certain OS errors in stderr by performing a string comparison against the standard OS output.
     """
-    result = subprocess.run(command, stderr=subprocess.PIPE)
+    result = subprocess.run(command, stdin=subprocess.DEVNULL, stderr=subprocess.PIPE)
     stderr = result.stderr.decode("utf-8", errors="replace")
     sys.stderr.write(stderr)
     if result.returncode != 0:
@@ -91,7 +91,10 @@ def extract_7z(source, destination):
     seven_zip_path = shutil.which(SEVEN_ZIP_COMMAND)
     if seven_zip_path is None:
         raise MissingTool(f"Unable to find '{SEVEN_ZIP_COMMAND}'.")
-    run_command([seven_zip_path, "-o%s" % destination, "x", source])
+    # N.B. We allow overwriting as a work around for an issue where some container formats include macOS resource forks
+    # resulting in collisions. Since it seems resource forks are always included before the primary file content, so
+    # overwriting should result in the meaningful file being written to disk.
+    run_command([seven_zip_path, "-aoa", "-o%s" % destination, "x", source])
 
 
 def extract_tar(source, destination):
