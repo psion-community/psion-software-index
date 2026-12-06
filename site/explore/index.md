@@ -6,7 +6,7 @@ title: Explore
 
 We generate an SQLite database as part of the indexing process. While the schema of this database is not stable and it should not be considered API, it provides a useful way to gain insight into the Psion software library.
 
-<textarea id="q">select name from sqlite_master;</textarea>
+<textarea id="q" autocorrect="off" spellcheck="false">select name from sqlite_master;</textarea>
 <button id="run">Run</button>
 <div id="out"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
